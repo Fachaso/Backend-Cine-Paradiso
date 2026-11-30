@@ -1,4 +1,5 @@
 from flask import jsonify, request
+from app.controllers.sucursal_controller import requiere_admin
 from app.repositories.db_connection import execute_query
 from app.services.tmdb_service import buscar_peliculas_en_tmdb
 from app.repositories.pelicula_repository import (
@@ -119,6 +120,7 @@ def obtener_pelicula_por_id(id_pelicula):
             "message": f"Error al consultar película: {str(error)}"
         }), 500
 
+@requiere_admin
 def buscar_peliculas_externas():
     """
     GET /api/peliculas-externas?q=...
@@ -158,6 +160,7 @@ def buscar_peliculas_externas():
             "message": f"Error al consultar servicio externo: {str(error_general)}"
         }), 500
 
+@requiere_admin
 def crear_pelicula():
     """
     POST /api/peliculas
