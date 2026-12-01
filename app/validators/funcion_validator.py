@@ -1,14 +1,6 @@
 from datetime import datetime, timedelta, timezone
 import math
 
-def validar_id_funcion(id_funcion):
-    return (
-        not isinstance(id_funcion, bool)
-        and isinstance(id_funcion, int)
-        and id_funcion > 0
-    )
-
-
 def validar_datos_funcion(datos):
     datos_validados = None
     error = None
