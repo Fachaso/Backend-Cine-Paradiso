@@ -1,0 +1,108 @@
+# ==========================================
+# NOMBRE DEL PROYECTO
+# ==========================================
+name: cine-paradiso
+
+services:
+
+  # ==========================================
+  # BASE DE DATOS MYSQL
+  # ==========================================
+  db:
+    image: mysql:8.4
+    container_name: cine_paradiso_db
+    restart: unless-stopped
+
+    command: --event-scheduler=ON
+
+    environment:
+      MYSQL_ROOT_PASSWORD: ${DB_ROOT_PASSWORD:?Falta configurar DB_ROOT_PASSWORD}
+      MYSQL_DATABASE: cine_paradiso
+
+    volumes:
+      - mysql_data:/var/lib/mysql
+      - ./database/schema.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
+      - ./database/seed.sql:/docker-entrypoint-initdb.d/02-seed.sql:ro
+
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h localhost -uroot -p\"$${MYSQL_ROOT_PASSWORD}\" --silent"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+
+  # ==========================================
+  # BACKEND FLASK
+  # ==========================================
+  backend:
+    build:
+      context: .
+      dockerfile: Dockerfile
+
+    container_name: cine_paradiso_backend
+    restart: unless-stopped
+
+    environment:
+      PORT: "5000"
+      FLASK_DEBUG: "False"
+
+      SECRET_KEY: ${BACKEND_SECRET_KEY:?Falta configurar BACKEND_SECRET_KEY}
+
+      DB_HOST: db
+      DB_PORT: "3306"
+      DB_NAME: cine_paradiso
+      DB_USER: root
+      DB_PASSWORD: ${DB_ROOT_PASSWORD:?Falta configurar DB_ROOT_PASSWORD}
+
+      TMDB_API_KEY: ${TMDB_API_KEY:-}
+      RESEND_API_KEY: ${RESEND_API_KEY:-}
+      RESEND_FROM_EMAIL: ${RESEND_FROM_EMAIL:-}
+
+    ports:
+      - "5000:5000"
+
+    depends_on:
+      db:
+        condition: service_healthy
+
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:5000/api/health', timeout=5)"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 20s
+
+
+  # ==========================================
+  # FRONTEND FLASK
+  # ==========================================
+  frontend:
+    build:
+      context: ../Front---Cine-Paradiso
+      dockerfile: Dockerfile
+
+    container_name: cine_paradiso_frontend
+    restart: unless-stopped
+
+    environment:
+      PORT: "5001"
+      FLASK_DEBUG: "False"
+
+      SECRET_KEY: ${FRONTEND_SECRET_KEY:?Falta configurar FRONTEND_SECRET_KEY}
+
+      BACKEND_URL: http://backend:5000/api
+
+    ports:
+      - "5001:5001"
+
+    depends_on:
+      backend:
+        condition: service_healthy
+
+
+# ==========================================
+# VOLÚMENES PERSISTENTES
+# ==========================================
+volumes:
+  mysql_data:
+    name: cine-paradiso_mysql_data
