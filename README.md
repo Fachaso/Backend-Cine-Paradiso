@@ -4,7 +4,7 @@
 Este sistema de venta de entradas está compuesto por dos repositorios complementarios:
 
 *   **[Backend (API REST)](https://github.com/Fachaso/Backend-Cine-Paradiso):** Desarrollado en Flask, maneja la lógica de negocio, la conexión a la base de datos MySQL, el sistema de estadísticas y la seguridad de los endpoints.
-*   **[Frontend (Interfaz de Usuario)](https://github.com/lutzio07/Front-Cine-Paradiso):** Contiene tanto la aplicación web de acceso para los usuarios finales como el backoffice para que los administradores configuren las salas y películas.
+*   **[Frontend (Interfaz de Usuario)](https://github.com/lutzio07/Front---Cine-Paradiso):** Contiene tanto la aplicación web de acceso para los usuarios finales como el backoffice para que los administradores configuren las salas y películas.
 
 ## Enlaces del Proyecto
 
@@ -254,10 +254,10 @@ Clonar el backend:
 git clone https://github.com/Fachaso/Backend-Cine-Paradiso.git
 ```
 
-Clonar el frontend con el nombre de carpeta esperado por Docker Compose:
+Clonar el frontend:
 
 ```bash
-git clone https://github.com/lutzio07/Front-Cine-Paradiso.git Front---Cine-Paradiso
+git clone https://github.com/lutzio07/Front---Cine-Paradiso.git
 ```
 
 ### 3. Configurar las variables de entorno
