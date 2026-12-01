@@ -1,5 +1,7 @@
 DROP DATABASE IF EXISTS cine_paradiso;
-CREATE DATABASE cine_paradiso;
+CREATE DATABASE cine_paradiso
+    CHARACTER SET utf8mb4
+    COLLATE utf8mb4_0900_ai_ci;
 USE cine_paradiso;
 
 -- 1. Sucursales (Cine Paradiso)

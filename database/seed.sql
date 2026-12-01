@@ -51,10 +51,10 @@ WHERE email = 'admin@cineparadiso.com';
 
 -- Peliculas
 INSERT INTO peliculas (titulo, sinopsis, poster_url, genero, duracion_min, clasificacion) VALUES
-('Inception', 'Un ladrón roba secretos a través del intercambio de sueños.', NULL, 'Ciencia Ficción', 148, 'PG-13'),
-('Interstellar', 'Un equipo de exploradores viaja a través de un agujero de gusano.', NULL, 'Ciencia Ficción', 169, 'PG-13'),
-('The Dark Knight', 'Batman enfrenta a un villano caótico que pone a prueba a la ciudad.', NULL, 'Acción', 152, 'PG-13'),
-('Spider-Man: Across the Spider-Verse', 'Miles Morales es catapultado a través del Multiverso.', NULL, 'Animación', 140, 'APT'),
+('Inception', 'Un ladron roba secretos a traves del intercambio de sueños.', NULL, 'Ciencia Ficcion', 148, 'PG-13'),
+('Interstellar', 'Un equipo de exploradores viaja a traves de un agujero de gusano.', NULL, 'Ciencia Ficcion', 169, 'PG-13'),
+('The Dark Knight', 'Batman enfrenta a un villano caotico que pone a prueba a la ciudad.', NULL, 'Accion', 152, 'PG-13'),
+('Spider-Man: Across the Spider-Verse', 'Miles Morales es catapultado a traves del Multiverso.', NULL, 'Animacion', 140, 'APT'),
 ('Avatar: The Way of Water', 'Jake Sully vive con su familia en el planeta Pandora.', NULL, 'Aventura', 192, 'PG-13');
 
 -- Funciones
