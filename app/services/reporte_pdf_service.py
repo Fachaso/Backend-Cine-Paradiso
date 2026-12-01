@@ -1,7 +1,6 @@
 import io
-from datetime import datetime
+from datetime import datetime, timedelta, timezone
 from xml.sax.saxutils import escape
-from zoneinfo import ZoneInfo
 
 from reportlab.lib import colors
 from reportlab.lib.pagesizes import letter
@@ -86,7 +85,7 @@ def generar_reporte_pdf_service():
     )
 
     fecha_emision = datetime.now(
-        ZoneInfo("America/Argentina/Buenos_Aires")
+        timezone(timedelta(hours=-3))
     ).strftime("%d/%m/%Y %H:%M:%S")
 
     elements.append(
