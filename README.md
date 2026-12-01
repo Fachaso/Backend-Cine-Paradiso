@@ -224,6 +224,126 @@ Respuesta esperada (`200 OK`):
 
 ---
 
+## Ejecución completa con Docker Compose
+
+Docker Compose permite levantar todo el sistema Cine Paradiso mediante tres servicios:
+
+- **MySQL 8.4:** base de datos y almacenamiento persistente.
+- **Backend Flask:** API REST disponible en el puerto `5000`.
+- **Frontend Flask:** interfaz web disponible en el puerto `5001`.
+
+### 1. Requisitos previos
+
+- Git.
+- Docker Engine.
+- Docker Compose (plugin).
+
+### 2. Clonar los repositorios
+
+Los dos repositorios deben estar dentro de una misma carpeta:
+
+```text
+Cine-Paradiso/
+├── Backend-Cine-Paradiso/
+└── Front---Cine-Paradiso/
+```
+
+Clonar el backend:
+
+```bash
+git clone https://github.com/Fachaso/Backend-Cine-Paradiso.git
+```
+
+Clonar el frontend con el nombre de carpeta esperado por Docker Compose:
+
+```bash
+git clone https://github.com/lutzio07/Front-Cine-Paradiso.git Front---Cine-Paradiso
+```
+
+### 3. Configurar las variables de entorno
+
+Desde la carpeta `Backend-Cine-Paradiso`, crear el archivo `.env` a partir de la plantilla:
+
+```bash
+cp .env.example .env
+```
+
+Una vez creado el archivo `.env`, editarlo y reemplazar los valores de ejemplo por las credenciales correspondientes. Las claves secretas deben ser únicas y seguras.
+
+Completar las siguientes variables:
+
+| Variable | Descripción |
+|---|---|
+| `DB_ROOT_PASSWORD` | Contraseña del usuario root de MySQL. |
+| `BACKEND_SECRET_KEY` | Clave secreta del backend. |
+| `FRONTEND_SECRET_KEY` | Clave secreta del frontend. |
+| `TMDB_API_KEY` | Clave de acceso a la API de TMDb (opcional). |
+| `RESEND_API_KEY` | Clave de acceso a Resend (opcional). |
+| `RESEND_FROM_EMAIL` | Dirección remitente configurada en Resend (opcional). |
+
+No compartir ni subir el archivo `.env` al repositorio.
+
+Las variables de TMDb y Resend son opcionales para iniciar la aplicación. Sin embargo, las funcionalidades de importación de películas y envío de correos electrónicos requieren sus respectivas claves de acceso.
+
+### 4. Construir e iniciar los servicios
+
+Desde la carpeta `Backend-Cine-Paradiso`, ejecutar:
+
+```bash
+sudo docker compose up -d --build
+```
+
+Este comando construye las imágenes necesarias e inicia los tres servicios en segundo plano.
+
+### 5. Verificar el estado de los contenedores
+
+```bash
+sudo docker compose ps
+```
+
+Los servicios deben aparecer en estado `Up`. El backend y MySQL deben alcanzar el estado `healthy`.
+
+Comprobar el backend:
+
+```bash
+curl http://localhost:5000/api/health
+```
+
+### 6. Acceder a la aplicación
+
+- **Frontend:** http://localhost:5001
+- **Backend API:** http://localhost:5000
+- **Estado del backend:** http://localhost:5000/api/health
+
+### 7. Comandos útiles
+
+Consultar los registros:
+
+```bash
+sudo docker compose logs -f
+```
+
+Detener los servicios:
+
+```bash
+sudo docker compose stop
+```
+
+Iniciar nuevamente los servicios:
+
+```bash
+sudo docker compose start
+```
+
+Detener y eliminar los contenedores:
+
+```bash
+sudo docker compose down
+```
+
+**Persistencia de datos:** la base de datos utiliza el volumen Docker `cine-paradiso_mysql_data`. Al ejecutar `docker compose down`, los datos se conservan. No utilizar `docker compose down -v` salvo que se quiera eliminar deliberadamente el volumen y todos sus datos.
+
+
 ## Principales Decisiones de Diseño
 
 * **SQL nativo sin ORM:** Todas las consultas y transacciones se implementan mediante sentencias SQL explícitas en `app/repositories/`, respetando la restricción de la cátedra y manteniendo control total sobre `JOIN`, bloqueos y restricciones de integridad[cite: 3, 42].
