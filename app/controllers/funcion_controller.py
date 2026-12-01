@@ -178,17 +178,19 @@ def eliminar_funcion(id_funcion):
     respuesta = None
     codigo_http = 200
 
-    if not validar_id_funcion(id_funcion):
+    id_valido, mensaje = validar_id_funcion(id_funcion)
+
+    if mensaje is not None:
         respuesta, codigo_http = respuesta_error(
             400,
             "ID_INVALIDO",
-            "El id de función debe ser un entero positivo"
+            mensaje
         )
 
     else:
         try:
             resultado, error, codigo_http = funciones_service.eliminar_funcion(
-                id_funcion
+                id_valido
             )
 
             if codigo_http == 404:
