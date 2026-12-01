@@ -69,8 +69,12 @@ def manejar_error(error):
         "message": mensaje
     }), estado
 
-for estado in (400, 401, 403, 404, 405, 409, 500):
-    app.register_error_handler(estado, manejar_error)
+def registrar_manejadores_de_error(app):
+    for estado in (400, 401, 403, 404, 405, 409, 500):
+        app.register_error_handler(estado, manejar_error)
+
+
+registrar_manejadores_de_error(app)
 
 
 if __name__ == "__main__":
