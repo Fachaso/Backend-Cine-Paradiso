@@ -20,10 +20,35 @@ tags:
   - name: Acceso
   - name: Estadísticas
   - name: Reseñas opcionales
+  - name: Sistema
 security:
   - sessionAuth: []
 
 paths:
+  /api/health:
+    get:
+      tags:
+        - Sistema
+      summary: Comprobar disponibilidad del Backend
+      description: Acceso público. Comprueba que la aplicación Flask responde; no verifica la conexión con MySQL.
+      security: []
+      responses:
+        '200':
+          description: Backend activo
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [status, message]
+                properties:
+                  status:
+                    type: string
+                    enum: [success]
+                    example: success
+                  message:
+                    type: string
+                    example: Backend Cine Paradiso activo y funcionando correctamente
+
   /api/usuarios:
     post:
       tags:
@@ -101,6 +126,35 @@ paths:
           description: Sesión cerrada (sin contenido)
         '401':
           $ref: '#/components/responses/Http401'
+
+  /api/me:
+    get:
+      tags:
+        - Autenticación
+      summary: Consultar el usuario autenticado
+      description: >
+        Requiere una sesión autenticada (CLIENTE o ADMIN). Obtiene el identificador
+        desde la sesión del Backend y consulta los datos actuales del usuario en
+        MySQL. Si el usuario ya no existe, limpia la sesión y devuelve 401.
+      responses:
+        '200':
+          description: Datos del usuario autenticado
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [status, data]
+                properties:
+                  status:
+                    type: string
+                    enum: [success]
+                    example: success
+                  data:
+                    $ref: '#/components/schemas/Usuario'
+        '401':
+          $ref: '#/components/responses/Http401'
+        '500':
+          $ref: '#/components/responses/Http500'
 
   /api/recuperar-password:
     post:
@@ -1150,6 +1204,36 @@ paths:
           $ref: '#/components/responses/Http401'
         '403':
           $ref: '#/components/responses/Http403'
+
+  /api/estadisticas/reporte-pdf:
+    get:
+      tags:
+        - Estadísticas
+      summary: Descargar reporte general de estadísticas en PDF
+      description: >
+        Solo ADMIN. Genera en memoria un reporte PDF con el resumen de compras
+        canceladas, las cinco películas más vistas y las ventas por género.
+        Devuelve el documento como archivo adjunto, sin guardarlo en el disco.
+      responses:
+        '200':
+          description: Reporte PDF generado correctamente
+          headers:
+            Content-Disposition:
+              description: Indica que el documento se entrega como archivo adjunto.
+              schema:
+                type: string
+                example: 'attachment; filename=reporte_estadisticas.pdf'
+          content:
+            application/pdf:
+              schema:
+                type: string
+                format: binary
+        '401':
+          $ref: '#/components/responses/Http401'
+        '403':
+          $ref: '#/components/responses/Http403'
+        '500':
+          $ref: '#/components/responses/Http500'
 
   /api/peliculas/{id_pelicula}/resenas:
     get:
